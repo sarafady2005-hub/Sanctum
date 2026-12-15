@@ -17,6 +17,7 @@ const std::vector<ModelSlot>& relicRoomModels() {
     // name, path, position, yaw (deg), size (m), mode, glow, spin (deg/s)
     static const std::vector<ModelSlot> slots{
         // Frame of Location 1 (see relicRoomPictures()).
+        // ADD NEW OBJECT - STEP 2 of 6: Add its model path and base transform here. NEXT: src/NavigationDemoGL.cpp -> interactionPoint
         {"Picture frame W-north", "models/medevial_pillar/scene.gltf",
          {-frameX, 0.0F, -7.0F}, 0.0F, 5.0F, SizeMode::Height},
         // Glow 1.0 is scaled by RelicRoomLighting::modelGlow (dim in the dark room).
