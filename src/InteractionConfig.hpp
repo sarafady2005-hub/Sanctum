@@ -14,6 +14,7 @@ enum class InteractionId : int {
     RelicAltar,
     RelicCircle,
     RelicSpellbook,
+    // ADD NEW OBJECT - STEP 1 of 6: Add its ID here, immediately before Count. NEXT: src/InteractionConfig.hpp -> InteractionConfig.objects
     RelicFrame,
     Count
 };
@@ -72,6 +73,7 @@ struct InteractionConfig {
          {{0.0F, 1.0F, 0.0F}, {0.0F, 0.0F, 0.0F}, 78.0F, 6.90F, 6.90F, 1.05F, 0.78F}},
         {2.0F, 30.0F, 3.5F, 0.0F, 720.0F, 0.0F, 0.65F,
          {{0.45F, 0.20F, 0.87F}, {0.0F, 0.0F, 0.0F}, 44.0F, 0.98F, 0.98F, 1.15F, 0.72F, 0.42F, 0.42F, 0.55F}},
+        // ADD NEW OBJECT - STEP 1 of 6: Add its row last, matching enum order; fields: range, angle, duration, rise, rotation, scale, glow, camera. NEXT: src/SceneModels.cpp -> relicRoomModels
         {3.5F, 45.0F, 3.5F, 0.0F, 0.0F, 0.18F, 0.7F,
          {{1.0F, 0.0F, 0.0F}, {0.0F, 0.0F, 0.0F}, 70.0F, 2.20F, 6.20F, 1.10F, 0.72F}}
     }};

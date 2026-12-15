@@ -1854,6 +1854,7 @@ glm::mat4 placeSlot(const sanctum::Model& m, const sanctum::ModelSlot& slot) {
         const auto id = static_cast<sanctum::InteractionId>(gActiveInteraction);
         const auto& cfg = gInteractionConfig.objects[static_cast<std::size_t>(gActiveInteraction)];
         const bool library = id <= sanctum::InteractionId::LibraryTable;
+        // ADD NEW OBJECT - STEP 5 of 6: Match its ID and model path for generic animation. NEXT: src/NavigationDemoGL.cpp -> drawModels (Relic Room section)
         if ((library && slot.path == "models/magic_book_set/scene.gltf" && id == sanctum::InteractionId::LibraryBooks) ||
             (library && slot.path == "models/torch/scene.gltf" && id == sanctum::InteractionId::LibraryTorch) ||
             (library && slot.path == "models/stylized_medieval_window/scene.gltf" && id == sanctum::InteractionId::LibraryWindow) ||
@@ -2045,6 +2046,7 @@ void drawRoomModels(bool library, const sanctum::SceneLayout& layout, const sanc
                    slots[i].path == "models/flying_magic_book/scene.gltf") {
             style.tint = glm::mix(glm::vec3(1.0F), sanctum::displayToLinear({0.3F, 1.0F, 0.45F}), interactionEnvelope());
             style.emissive = gInteractionConfig.objects[6].emissiveAmount * interactionEnvelope();
+        // ADD NEW OBJECT - STEP 6 of 6: Optional: add a custom glow or color here. LAST STEP: done, build and test
         } else if (active >= 0 && id == sanctum::InteractionId::RelicFrame &&
                    slots[i].path == "models/medevial_pillar/scene.gltf") {
             style.tint = glm::mix(glm::vec3(1.0F), sanctum::displayToLinear({0.6F, 1.0F, 0.72F}), interactionEnvelope());
@@ -2406,6 +2408,7 @@ glm::vec3 interactionPoint(sanctum::InteractionId id) {
     case sanctum::InteractionId::RelicAltar: return {0.0F, 0.90F, 0.0F};
     case sanctum::InteractionId::RelicCircle: return {0.0F, 0.05F, 0.0F};
     case sanctum::InteractionId::RelicSpellbook: return {-6.0F, 1.3F, 9.0F};
+    // ADD NEW OBJECT - STEP 3 of 6: Return its world position for interaction checks. NEXT: src/NavigationDemoGL.cpp -> Interactions::init
     case sanctum::InteractionId::RelicFrame: return {-10.226F, 2.0F, -7.0275F};
     case sanctum::InteractionId::Count: break;
     }
@@ -2492,6 +2495,7 @@ struct Interactions {
         relicTargets.add(target(sanctum::InteractionId::RelicAltar, "Stone column altar and relic"));
         relicTargets.add(target(sanctum::InteractionId::RelicCircle, "Spell circle"));
         relicTargets.add(target(sanctum::InteractionId::RelicSpellbook, "Flying spellbook"));
+        // ADD NEW OBJECT - STEP 4 of 6: Register its target in the Relic Room. NEXT: src/NavigationDemoGL.cpp -> placeSlot
         relicTargets.add(target(sanctum::InteractionId::RelicFrame, "Pillar portal frame"));
     }
 
